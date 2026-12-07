@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="pulse" aria-hidden="true"></div>
+    <div>
+      <h1>TOKEN LAUNCH RADAR</h1>
+      <p class="sub">Protocols ranked by what a token would be worth, from what the snapshot records — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="controls" aria-label="Filters">
+  <input id="q" type="search" placeholder="Search name or slug…" autocomplete="off">
+  <select id="category" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <select id="status" aria-label="Token status">
+    <option value="">All protocols</option>
+    <option value="pre">No token recorded only</option>
+    <option value="live">Token recorded only</option>
+  </select>
+  <select id="sort" aria-label="Sort by">
+    <option value="value">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="change">Sort: 7d change</option>
+    <option value="name">Sort: name A–Z</option>
+  </select>
+</section>
+
+<section id="detail" class="detail" hidden></section>
+
+<main>
+  <table id="board">
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Protocol</th>
+        <th>Category</th>
+        <th>Chains</th>
+        <th class="num">TVL</th>
+        <th class="num">7d</th>
+        <th>Status</th>
+        <th class="num">Implied value</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="pager">
+    <button id="prev" type="button">← Prev</button>
+    <span id="pageinfo"></span>
+    <button id="next" type="button">Next →</button>
+  </div>
+</main>
+
+<footer>
+  <h2>How the value is scored</h2>
+  <p>Implied value = 20,000 × TVL<sup>0.55</sup> × growth × age × chains × category × token. Growth follows the
+  seven-day TVL change (clamped), age rewards up to four years listed, chains reward multi-chain reach,
+  and the category multiplier rewards businesses that capture value for a token holder. A protocol that
+  already records a token — or one the watchlist rule leaves out (an exchange product, a wrapped or staked
+  product, a version-marked name, or a bridge or CEX venue) — is cut to 5%: its launch value is already
+  priced. "No token recorded" means the snapshot records no token for the protocol; the record is not proof
+  that no token exists. The board is the radar's own claim from the snapshot's figures — it does not predict
+  whether or when a token is issued.</p>
+  <p class="fine" id="fine"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
